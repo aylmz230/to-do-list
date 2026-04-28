@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 ToDoList | Alışkanlık Kazan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <script>
+        // Veritabanı kurulu mu kontrol et
+        fetch('check-db.php')
+            .then(r => r.json())
+            .then(data => {
+                if (!data.installed) {
+                    window.location.href = 'install.php';
+                }
+            })
+            .catch(() => {
+                // Hata varsa devam et
+                console.log('DB check hatası, normal devam');
+            });
+    </script>
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎯</span> To<span>Do</span>List
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+            <li><a href="ozellikler.html" class="nav-link">Özellikler</a></li>
+            <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+            
+            <li class="nav-auth">
+                <a href="login.html" class="btn-login">Giriş Yap</a>
+                <a href="register.html" class="btn-signup">Ücretsiz Başla</a>
+            </li>
+        </ul>
+
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Kötü Alışkanlıkları Bırak, <br><span>Yeni Bir Sen İnşa Et.</span></h1>
+            <p>Yapılacaklar listenle gününü planla, alışkanlık takipçisiyle disiplin kazan.</p>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn-primary">Hemen Listeni Oluştur</a>
+                <a href="#" class="btn-secondary">Nasıl Çalışır?</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="mockup-window">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                <div class="mockup-content">
+                    <p>✓ Sabah Sporu (07:00)</p>
+                    <p>✓ 2 Litre Su İçildi</p>
+                    <p>○ Kitap Oku (20 Sayfa)</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="dashboard-section" id="tasks">
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-welcome">
+                <h3>Merhaba, <span>Kullanıcı!</span> 👋</h3>
+                <p>Bugün yapacak çok işin var.</p>
+            </div>
+            <div class="stats-card">
+                <div class="stat-box">
+                    <span class="stat-num">12</span>
+                    <span class="stat-label">Toplam</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">5</span>
+                    <span class="stat-label">Biten</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="task-board">
+            <div class="task-input-group">
+                <input type="text" placeholder="Yeni bir görev ekle..." id="todo-input">
+                <button class="btn-add">Ekle</button>
+            </div>
+
+            <div class="task-list-header">
+                <h4>Aktif Görevler</h4>
+            </div>
+
+            <ul class="task-list">
+                <li class="task-item">
+                    <div class="task-info">
+                        <input type="checkbox" class="task-check">
+                        <span>Sabah sporu yapılacak</span>
+                    </div>
+                    <button class="btn-delete">Sil</button>
+                </li>
+                <li class="task-item completed">
+                    <div class="task-info">
+                        <input type="checkbox" class="task-check" checked>
+                        <span>2 Litre su içildi</span>
+                    </div>
+                    <button class="btn-delete">Sil</button>
+                </li>
+            </ul>
+        </main>
+    </div>
+</section>
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <a href="#" class="logo">To<span>Do</span>List</a>
+            <p>Görevlerinizi organize edin, hayatınızı kolaylaştırın.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Hızlı Bağlantılar</h4>
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="ozellikler.html">Özellikler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Bizi Takip Edin</h4>
+            <div class="social-icons">
+                <span>Twitter</span>
+                <span>GitHub</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 ToDoList. Tüm hakları saklıdır.</p>
+    </div>
+</footer>
+</body>
+</html>

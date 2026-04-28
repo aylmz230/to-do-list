@@ -1,0 +1,147 @@
+🎯 TODOLIST - BAŞLARKEN
+
+================================================================================
+                       ⚡ HIZLI BAŞLANGAÇ (3 Adım)
+================================================================================
+
+ADIM 1️⃣ - MYSQL'İ BAŞLAT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✓ XAMPP Kontrol Panel Aç → MySQL "Start" → Yeşil olması bekle
+  VEYA
+  ✓ Wampserver Aç → MySQL başlat → Yeşil olması bekle
+
+
+ADIM 2️⃣ - VERİTABANINI KUR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✓ Terminal/PowerShell Aç
+  ✓ Şunu yapıştır:
+  
+      cd "C:\Users\aylmz\Desktop\rar to do list"
+      php -S localhost:8000
+  
+  ✓ Tarayıcıda şunu aç:
+  
+      http://localhost:8000/setup.php
+  
+  ✓ Otomatik kurulum olacak (Yeşil ✅ mesajlar göreceksin)
+
+
+ADIM 3️⃣ - SİTEYE GİR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✓ Tarayıcıda Aç:
+  
+      http://localhost:8000
+  
+  ✓ Veya doğru giriş:
+  
+      📧 Email: test@test.com
+      🔑 Şifre: test1234
+
+
+================================================================================
+                              📍 TEMEL ADRESLER
+================================================================================
+
+Ana Sayfa              http://localhost:8000/
+Kayıt Ol              http://localhost:8000/register.html
+Giriş Yap             http://localhost:8000/login.html
+Panelim               http://localhost:8000/todolist/dashboard.html
+Görevlerim            http://localhost:8000/todolist/todos.html
+Alışkanlıklarım       http://localhost:8000/todolist/habits.html
+Bildirimler           http://localhost:8000/todolist/notifications.html
+
+
+================================================================================
+                            🔐 TEST HESABI (HAZIR)
+================================================================================
+
+📧 Email:    test@test.com
+🔑 Şifre:    test1234
+
+(Setup.php çalıştırıldıktan sonra otomatik oluşturulur)
+
+
+================================================================================
+                              🗄️ VERİTABANI BİLGİSİ
+================================================================================
+
+Veritabanı Adı:      todolist_db
+MySQL Kullanıcı:     root
+MySQL Şifresi:       (boş)
+MySQL Host:          localhost
+
+Tablolar:
+  ✓ users          - Kullanıcı hesapları
+  ✓ todos          - Yapılacak görevler
+  ✓ habits         - Alışkanlık takibi
+  ✓ notifications  - Bildirim ayarları
+  ✓ habit_logs     - Alışkanlık geçmişi
+
+
+================================================================================
+                            ⚠️ SORUN GİDERME
+================================================================================
+
+❌ "MySQL Çalışmıyor"
+   → XAMPP/Wampserver'da MySQL'i başlat
+
+❌ "Port 8000 Kullanılıyor"
+   → php -S localhost:8001 (farklı port)
+
+❌ "Veritabanı Hatası"
+   → Setup.php'yi tekrar çalıştır
+   → http://localhost:8000/setup.php
+
+❌ "Giriş Çalışmıyor"
+   → F12 → Console → Hatayı kontrol et
+   → Setup.php'yi yeniden çalıştır
+
+
+================================================================================
+                              📚 DOKÜMANTASYON
+================================================================================
+
+Kurulum Rehberi:      KURULUM_REHBERI.md
+Bildirim Sistemi:     NOTIFICATIONS_GUIDE.md
+Veritabanı SQL:       database.sql
+
+
+================================================================================
+                            💡 İLK KULLANIMDA
+================================================================================
+
+1. Register.html sayfasından hesap oluştur
+   VEYA
+   test@test.com ile giriş yap
+
+2. Dashboard'a yönlendirileceksin
+
+3. Görevler, alışkanlıklar ve bildirimler ekleyebilirsin
+
+4. Bildirim ayarları için → 🔔 Bildirimler sekmesine git
+
+
+================================================================================
+                              🚀 HER BAŞLAŞTA
+================================================================================
+
+1. MySQL'i başlat (XAMPP/Wampserver)
+2. Terminal'de: php -S localhost:8000
+3. Tarayıcıda: http://localhost:8000
+4. Kullanıcı bilgileriyle giriş yap
+
+
+================================================================================
+                          Sorular? Yardıma İhtiyacın Var?
+================================================================================
+
+1. KURULUM_REHBERI.md dosyasını oku
+2. NOTIFICATIONS_GUIDE.md'yi kontrol et
+3. Browser Console'u kontrol et (F12)
+4. Setup.php'yi yeniden çalıştır
+
+
+================================================================================
+                            Başarılar! 🎉
+                    ToDoList ile verimli ol, başarılı ol!
+================================================================================
