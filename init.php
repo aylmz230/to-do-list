@@ -26,8 +26,9 @@ $test_name = 'Test Kullanıcısı';
 $check = $conn->prepare("SELECT id FROM users WHERE email = ?");
 $check->bind_param("s", $test_email);
 $check->execute();
+$check->store_result();
 
-if ($check->get_result()->num_rows == 0) {
+if ($check->num_rows == 0) {
     // Yeni kullanıcı ekle
     $stmt = $conn->prepare("INSERT INTO users (fullname, email, password) VALUES (?, ?, ?)");
     $stmt->bind_param("sss", $test_name, $test_email, $test_password);

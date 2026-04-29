@@ -17,11 +17,19 @@ $user_id = $_SESSION['user_id'];
 $stmt = $conn->prepare("SELECT id, name, description, category, frequency, streak FROM habits WHERE user_id = ? ORDER BY created_at DESC");
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
-$result = $stmt->get_result();
+$stmt->store_result();
+$stmt->bind_result($habit_id, $name, $description, $category, $frequency, $streak);
 
 $habits = [];
-while ($row = $result->fetch_assoc()) {
-    $habits[] = $row;
+while ($stmt->fetch()) {
+    $habits[] = [
+        'id' => $habit_id,
+        'name' => $name,
+        'description' => $description,
+        'category' => $category,
+        'frequency' => $frequency,
+        'streak' => $streak
+    ];
 }
 
 echo json_encode([

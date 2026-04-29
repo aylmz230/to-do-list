@@ -1,0 +1,8 @@
+# XAMPP varsayılan yolu: C:\xampp\htdocs
+cd "C:\Users\aylmz\Desktop\rar to do list"
+# kopyala (hedef klasör adı 'todolist')
+robocopy . "C:\xampp\htdocs\todolist" /MIR
+cd "C:\Users\aylmz\Desktop\rar to do list"
+php -S localhost:8000
+http://localhost:8000/todos.html
+veya http://localhost:8000/setup.php

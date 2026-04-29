@@ -17,11 +17,19 @@ $user_id = $_SESSION['user_id'];
 $stmt = $conn->prepare("SELECT id, title, description, priority, due_date, completed FROM todos WHERE user_id = ? ORDER BY created_at DESC");
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
-$result = $stmt->get_result();
+$stmt->store_result();
+$stmt->bind_result($todo_id, $title, $description, $priority, $due_date, $completed);
 
 $todos = [];
-while ($row = $result->fetch_assoc()) {
-    $todos[] = $row;
+while ($stmt->fetch()) {
+    $todos[] = [
+        'id' => $todo_id,
+        'title' => $title,
+        'description' => $description,
+        'priority' => $priority,
+        'due_date' => $due_date,
+        'completed' => $completed
+    ];
 }
 
 echo json_encode([

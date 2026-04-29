@@ -41,9 +41,10 @@ if ($password !== $confirm_password) {
 $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
-$result = $stmt->get_result();
+$stmt->store_result();
 
-if ($result->num_rows > 0) {
+if ($stmt->num_rows > 0) {
+    $stmt->close();
     echo json_encode(['success' => false, 'message' => 'Bu email zaten kayıtlı'], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -69,9 +70,4 @@ if ($stmt->execute()) {
 
 $stmt->close();
 $conn->close();
-?>
-    echo json_encode(['success' => false, 'message' => 'Hata: ' . mysqli_error($conn)], JSON_UNESCAPED_UNICODE);
-}
-
-mysqli_close($conn);
 ?>
