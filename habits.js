@@ -15,8 +15,20 @@ const frequencyText = {
 
 document.addEventListener('DOMContentLoaded', function() {
     setupLogout();
+    seedDemoHabits();
     displayHabits();
 });
+
+// Seed demo habits when none exist (only if localStorage empty)
+function seedDemoHabits() {
+    if (localStorage.getItem('habits')) return;
+    const demo = [
+        { id: Date.now() + 1, name: 'Sabah Sporu', description: '10 dakika ısınma ve yürüyüş', category: 'sağlık', frequency: 'günlük', streak: 0, lastCompleted: null, createdAt: new Date().toISOString() },
+        { id: Date.now() + 2, name: 'Su İç', description: 'Günde 2 litre su hedefi', category: 'sağlık', frequency: 'günlük', streak: 0, lastCompleted: null, createdAt: new Date().toISOString() },
+        { id: Date.now() + 3, name: 'Okuma', description: 'Günde 20 sayfa', category: 'öğrenme', frequency: 'günlük', streak: 0, lastCompleted: null, createdAt: new Date().toISOString() }
+    ];
+    localStorage.setItem('habits', JSON.stringify(demo));
+}
 
 // Çıkış yap fonksiyonu
 function setupLogout() {

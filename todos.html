@@ -54,10 +54,10 @@
             </div>
 
             <div class="tasks-filter">
-                <button class="filter-btn active" onclick="filterTasks('all')">Tümü</button>
-                <button class="filter-btn" onclick="filterTasks('active')">Yapılacak</button>
-                <button class="filter-btn" onclick="filterTasks('completed')">Tamamlanan</button>
-                <button class="filter-btn" onclick="filterTasks('high')">🔴 Yüksek</button>
+                <button class="filter-btn active" data-filter="all" onclick="filterTasks('all')">Tümü</button>
+                <button class="filter-btn" data-filter="active" onclick="filterTasks('active')">Yapılacak</button>
+                <button class="filter-btn" data-filter="completed" onclick="filterTasks('completed')">Tamamlanan</button>
+                <button class="filter-btn" data-filter="high" onclick="filterTasks('high')">🔴 Yüksek</button>
             </div>
 
             <div class="tasks-list">
@@ -76,6 +76,7 @@
         </div>
     </footer>
 
+    <script src="script.js"></script>
     <script src="todos.js"></script>
 </body>
 </html>

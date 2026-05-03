@@ -140,6 +140,18 @@ function displayTasks() {
     });
 }
 
+// Seed demo tasks when none exist (safe: only runs if no todos in localStorage)
+function seedDemoTasks() {
+    const existing = localStorage.getItem('todos');
+    if (existing) return;
+    const demo = [
+        { id: Date.now() + 1, title: 'Sabah koşusu', description: '30 dakika koşu', priority: 'orta', dueDate: '', completed: false, createdAt: new Date().toISOString() },
+        { id: Date.now() + 2, title: 'Günlük planı hazırla', description: '', priority: 'düşük', dueDate: '', completed: false, createdAt: new Date().toISOString() },
+        { id: Date.now() + 3, title: 'Projeye katkı yap', description: 'Repoya PR gönder', priority: 'yüksek', dueDate: '', completed: false, createdAt: new Date().toISOString() }
+    ];
+    localStorage.setItem('todos', JSON.stringify(demo));
+}
+
 // Görevi tamamla
 function toggleTask(taskId) {
     const tasks = JSON.parse(localStorage.getItem('todos')) || [];
@@ -182,13 +194,17 @@ function filterTasks(filter) {
     currentFilter = filter;
     
     // Aktif butonu güncelle
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('active');
-    });
-    event.target.classList.add('active');
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    const activeBtn = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
     
     displayTasks();
 }
 
 // Sayfa açıldığında görevleri yükle
 window.addEventListener('load', displayTasks);
+// Seed demo data and then display
+window.addEventListener('load', function() {
+    seedDemoTasks();
+    displayTasks();
+});
